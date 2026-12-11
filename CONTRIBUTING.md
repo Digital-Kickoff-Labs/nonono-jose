@@ -46,7 +46,7 @@ Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishe
 
 ```sh
 npm install -g npm@11   # npm 11.15+ provides `npm trust`
-npm login               # 2FA required
+npm login --registry https://registry.npmjs.org   # 2FA required
 bun scripts/bootstrap-npm.ts
 ```
 
