@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "nonono-jose",
+    "slug": "nonono-jose",
+    "scheme": "nonono-jose",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.dkl.nononojose.example"
+    },
+    "android": {
+      "package": "dev.dkl.nononojose.example"
+    }
+  }
+}

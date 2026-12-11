@@ -1,0 +1,36 @@
+{
+  "name": "@digital-kickoff-labs/nonono-jose-example",
+  "private": true,
+  "type": "module",
+  "main": "native/index.tsx",
+  "scripts": {
+    "dev": "bun run --filter @digital-kickoff-labs/nonono-jose-react build:css && bun serve.ts",
+    "dev:web": "bun run --filter @digital-kickoff-labs/nonono-jose-react build:css && bun serve.ts web",
+    "dev:app": "bun dev-app.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@digital-kickoff-labs/nonono-jose-js": "workspace:*",
+    "@digital-kickoff-labs/nonono-jose-react": "workspace:*",
+    "@digital-kickoff-labs/nonono-jose-react-native": "workspace:*",
+    "@digital-kickoff-labs/nonono-jose-server": "workspace:*",
+    "babel-preset-expo": "~54.0.0",
+    "expo": "~54.0.0",
+    "expo-constants": "~18.0.14",
+    "expo-document-picker": "~14.0.8",
+    "expo-image-picker": "~17.0.11",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-svg": "15.12.1",
+    "react-native-view-shot": "4.0.3",
+    "react-native-web": "^0.21.4"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "~5.9.3"
+  }
+}

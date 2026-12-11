@@ -1,0 +1,40 @@
+{
+  "name": "@digital-kickoff-labs/nonono-jose-client",
+  "version": "0.6.1",
+  "description": "Headless React client shared by the nonono-jose React and React Native SDKs: session, threads, realtime, UI state.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Digital-Kickoff-Labs/nonono-jose.git",
+    "directory": "packages/client"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@digital-kickoff-labs/nonono-jose-js": "workspace:*",
+    "modern-screenshot": "^4.7.0"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "@types/react": "^19.3.0",
+    "react": "19.1.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@digital-kickoff-labs/nonono-jose-js",
+  "version": "0.4.0",
+  "description": "nonono-jose JavaScript SDK: types, HTTP client, WebSocket and markdown.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Digital-Kickoff-Labs/nonono-jose.git",
+    "directory": "packages/js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2"
+  }
+}

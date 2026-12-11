@@ -1,0 +1,9 @@
+node_modules
+dist
+*.sqlite*
+.pr-assets
+.env
+.turbo
+.expo
+packages/react/src/styles.css
+packages/*/LICENSE

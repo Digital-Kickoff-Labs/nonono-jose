@@ -1,0 +1,134 @@
+/* Compiled into styles.css. No Preflight: the widget must not reset the host page.
+   Utilities are prefixed (`nj:`) and theme variables are `--nj-*`. */
+@import "tailwindcss/theme.css" prefix(nj);
+@import "tailwindcss/utilities.css" prefix(nj);
+
+@source ".";
+@source "../../../apps/example/web";
+
+@theme {
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --animate-nj-rise: nj-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-nj-pop: nj-pop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-nj-fade: nj-fade 0.4s ease forwards;
+  --animate-nj-exit: nj-exit 0.4s cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-nj-ios-knob: nj-ios-knob 0.36s ease-out both;
+  --ease-nj-ios: cubic-bezier(0.22, 1.15, 0.36, 1);
+
+  @keyframes nj-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes nj-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.45);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes nj-fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes nj-exit {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+    }
+  }
+
+  @keyframes nj-ios-knob {
+    0% {
+      scale: 1 1;
+    }
+    40% {
+      scale: 1.22 0.92;
+    }
+    100% {
+      scale: 1 1;
+    }
+  }
+}
+
+/* Base layer stays under utilities. Same specificity, but a later unlayered
+   `color: inherit` was painting the toolbar label zinc-900 on the dark pill. */
+@layer base {
+  [data-nonono-jose],
+  [data-nonono-jose] *,
+  [data-nonono-jose] *::before,
+  [data-nonono-jose] *::after {
+    box-sizing: border-box;
+  }
+
+  [data-nonono-jose] :where(button, input, textarea) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  [data-nonono-jose] :where(button) {
+    cursor: pointer;
+  }
+
+  [data-nonono-jose] :where(button:disabled) {
+    cursor: not-allowed;
+  }
+}
+
+/* Placement cursor is a drawn arrow. Hide the system pointer on the page, keep it inside the widget. */
+html[data-nj-cursor],
+html[data-nj-cursor] * {
+  cursor: none !important;
+}
+
+html[data-nj-cursor] [data-nonono-jose],
+html[data-nj-cursor] [data-nonono-jose] * {
+  cursor: auto !important;
+}
+
+html[data-nj-cursor] [data-nonono-jose] :where(button, a, label, summary) {
+  cursor: pointer !important;
+}
+
+html[data-nj-cursor] [data-nonono-jose] :where(textarea, input:not([type='file'])) {
+  cursor: text !important;
+}
+
+html[data-nj-cursor] [data-nonono-jose] :where(button:disabled) {
+  cursor: not-allowed !important;
+}
+
+html[data-nj-cursor] [data-nonono-jose] [data-nj-dock-handle],
+html[data-nj-cursor] [data-nonono-jose] [data-nj-dock-handle] * {
+  cursor: grab !important;
+}
+
+html[data-nj-cursor] [data-nonono-jose] [data-nj-dock-handle][data-dragging],
+html[data-nj-cursor] [data-nonono-jose] [data-nj-dock-handle][data-dragging] * {
+  cursor: grabbing !important;
+}

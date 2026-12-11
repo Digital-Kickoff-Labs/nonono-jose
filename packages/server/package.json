@@ -1,0 +1,43 @@
+{
+  "name": "@digital-kickoff-labs/nonono-jose-server",
+  "version": "0.4.3",
+  "description": "Self-hosted nonono-jose review server: Bun, SQLite and WebSocket.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Digital-Kickoff-Labs/nonono-jose.git",
+    "directory": "packages/server"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "bin": {
+    "nonono-jose-server": "./src/main.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test",
+    "dev": "bun run --filter @digital-kickoff-labs/nonono-jose-react build:css && bun src/main.ts"
+  },
+  "dependencies": {
+    "@digital-kickoff-labs/nonono-jose-js": "workspace:*",
+    "@digital-kickoff-labs/nonono-jose-react": "workspace:*",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0"
+  }
+}

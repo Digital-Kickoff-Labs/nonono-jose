@@ -1,0 +1,28 @@
+{
+  "name": "nonono-jose",
+  "private": true,
+  "description": "nonono-jose monorepo: JavaScript, React and React Native SDKs, and the self-hosted server.",
+  "packageManager": "bun@1.4.4",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "bun run --filter @digital-kickoff-labs/nonono-jose-example dev:web",
+    "dev:app": "bun run --filter @digital-kickoff-labs/nonono-jose-example dev:app",
+    "dev:server": "bun run --filter @digital-kickoff-labs/nonono-jose-server dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "example": "bun run --filter @digital-kickoff-labs/nonono-jose-example dev",
+    "server": "bun run --filter @digital-kickoff-labs/nonono-jose-react build:css && bun packages/server/src/main.ts",
+    "changeset": "changeset",
+    "version-packages": "changeset version && bun install",
+    "release": "turbo run build && bun scripts/prepare-publish.ts && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.3",
+    "turbo": "^2.5.8",
+    "typescript": "^7.0.2"
+  }
+}
