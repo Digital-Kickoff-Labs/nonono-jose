@@ -4,55 +4,54 @@
 
 ### Patch Changes
 
-- Web : les bulles ne s'ancrent plus sur les ids générés (Headless UI, Radix…) et les fils déjà posés dessus sont retrouvés ; un fil dont l'élément est absent s'ouvre depuis le panneau. « Tous les fils » mène au fil sur sa page (« Voir sur la page ») et permet d'y répondre ; une réponse s'affiche sans attendre le temps réel.
+- Web: pins no longer anchor to generated ids (Headless UI, Radix…) and threads already placed on them are found again; a thread whose element is missing opens from the panel. "All threads" leads to the thread on its page ("View on page") and lets you reply; a reply shows up without waiting for the real-time update.
 
 ## 0.6.0
 
 ### Minor Changes
 
-- 4c2e3aa: `useOverlay` prend désormais un objet d'options : `useOverlay({ signedIn, storage, isAdmin })`. Sur mobile, un outil choisi avant la fin de la lecture du stockage n'est plus écrasé par l'ancienne valeur.
+- `useOverlay` now takes an options object: `useOverlay({ signedIn, storage, isAdmin })`. On mobile, a tool picked before storage finishes loading is no longer overwritten by the previous value.
 
 ## 0.5.0
 
 ### Minor Changes
 
-- 49c5796: L'outil choisi (commentaire ou IA) persiste : il est gardé dans le stockage du widget et n'est plus remis sur « Commenter » à la fermeture. Seuls les admins ont l'outil IA.
+- The selected tool (comment or AI) persists: it is kept in the widget storage and no longer resets to "Comment" on close. Only admins get the AI tool.
 
 ## 0.4.0
 
 ### Minor Changes
 
-- fd87209: Panneau « Fils de la page » : les fils de la page, ouverts d'abord. Un clic fait défiler jusqu'à l'épingle du fil et l'ouvre. Il s'ouvre depuis le compteur de l'outil commentaire pour un admin, et depuis un bouton de la barre pour les autres.
+- "Page threads" panel: the threads of the current page, open ones first. A click scrolls to the thread pin and opens it. Admins open it from the comment tool counter, other users from a toolbar button.
 
 ### Patch Changes
 
-- Updated dependencies [325cfc4]
-- Updated dependencies [fd87209]
+- Updated dependencies
   - @digital-kickoff-labs/nonono-jose-js@0.4.0
 
 ## 0.3.0
 
 ### Minor Changes
 
-- 2328530: Retours après la mise en service sur LYNÉO :
-  - Annotations IA (web) : un bouton de la barre envoie celles de toutes les pages en un clic, puis vide le lot.
-  - Webhook condensé : `{ project, markdown, sentBy }`, avec une ligne par annotation. `notes` disparaît et `sentBy` devient `Nom <e-mail>`.
-  - `AI_WEBHOOK_URL` accepte une URL par projet (`projet=url`).
-  - La capture d'un message est masquée derrière « Voir la capture », qui l'ouvre en plein écran.
-  - Résoudre, Rouvrir et Supprimer passent en boutons icônes (web).
+- Feedback from the first production rollout:
+  - AI annotations (web): a toolbar button sends the annotations of every page in one click, then clears the batch.
+  - Condensed webhook: `{ project, markdown, sentBy }`, with one line per annotation. `notes` is removed and `sentBy` becomes `Name <email>`.
+  - `AI_WEBHOOK_URL` accepts one URL per project (`project=url`).
+  - A message screenshot is hidden behind "View screenshot", which opens it full screen.
+  - Resolve, Reopen and Delete become icon buttons (web).
 
 ### Patch Changes
 
-- Updated dependencies [2328530]
+- Updated dependencies
   - @digital-kickoff-labs/nonono-jose-js@0.3.0
 
 ## 0.2.0
 
 ### Minor Changes
 
-- 1abe2c5: Page admin servie à la racine du serveur : les retours de tous les projets, projet par projet. `GET /threads` (admin) liste tous les fils, `Conversations` accepte de ne pas recevoir de `project` et propose la connexion quand on est déconnecté.
+- Admin page served at the server root: feedback from every project, grouped by project. `GET /threads` (admin) lists every thread, `Conversations` accepts a missing `project` and offers to sign in when signed out.
 
 ### Patch Changes
 
-- Updated dependencies [1abe2c5]
+- Updated dependencies
   - @digital-kickoff-labs/nonono-jose-js@0.2.0
