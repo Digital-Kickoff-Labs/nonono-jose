@@ -108,7 +108,7 @@
     },
     "packages/server": {
       "name": "@digital-kickoff-labs/nonono-jose-server",
-      "version": "0.4.3",
+      "version": "0.5.0",
       "bin": {
         "nonono-jose-server": "./src/main.ts",
       },
