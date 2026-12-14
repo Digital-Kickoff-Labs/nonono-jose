@@ -1,6 +1,6 @@
 {
   "name": "@digital-kickoff-labs/nonono-jose-server",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "description": "Self-hosted nonono-jose review server: Bun, SQLite and WebSocket.",
   "license": "MIT",
   "repository": {
