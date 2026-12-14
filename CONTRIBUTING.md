@@ -50,7 +50,7 @@ npm login --registry https://registry.npmjs.org   # 2FA required
 bun scripts/bootstrap-npm.ts
 ```
 
-The script publishes a `0.0.0` placeholder for each package missing from npm, then registers `release.yml` of this repository as its trusted publisher. A new trusted publisher must publish within two days, so merge the next "Version Packages" PR soon after. Then, in each package's npm settings, choose "Require two-factor authentication and disallow tokens".
+The script publishes a `0.0.0` placeholder for each package missing from npm, then registers `release.yml` of this repository as its trusted publisher. A new trusted publisher must publish within two days, so merge the next "Version Packages" PR soon after. If versions are already bumped on `main`, publish them by running the `Release` workflow manually (Actions → Release → Run workflow). Then, in each package's npm settings, choose "Require two-factor authentication and disallow tokens".
 
 ## Security
 

@@ -3,6 +3,7 @@ name: Release
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 # One release at a time: a second push waits instead of publishing twice.
 concurrency: release-${{ github.ref }}
