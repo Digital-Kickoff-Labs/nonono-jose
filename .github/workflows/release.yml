@@ -3,6 +3,7 @@ name: Release
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 # One release at a time: a second push waits instead of publishing twice.
 concurrency: release-${{ github.ref }}
@@ -14,7 +15,7 @@ permissions:
 
 jobs:
   release:
-    if: github.repository == 'Digital-Kickoff-Labs/nonono-jose'
+    if: github.repository == 'Digital-Kickoff-Labs/nonono-jose' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5

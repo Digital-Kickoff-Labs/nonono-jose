@@ -5,9 +5,9 @@
 ### Minor Changes
 
 - 5897f4a: `ADMIN_EMAIL_DOMAIN` no longer defaults to a company domain: it is required when `NODE_ENV=production`, and `createServer` falls back to `example.com` otherwise (with a warning in production). In production, the server also warns when `ALLOWED_ORIGINS` accepts every origin. Startup checks are exposed as `productionConfigIssues(env)` and their messages are now in English.
-- 5897f4a: API keys of the form `name:reply=key` can also resolve or reopen a thread (`PATCH /threads/<id>` with `{"resolved": true | false}`). Creating or deleting a thread is still refused (403), and `name=key` keys stay read-only.
-- 5897f4a: API keys allowed to reply: an `API_KEYS` entry `name:reply=key` can also reply in a thread (`POST /threads/<id>/messages`). Creating or deleting a thread is still refused (403), and `name=key` keys stay read-only.
 - 5897f4a: Read-only API keys: `API_KEYS` (comma-separated `name=key` pairs, at least 32 characters per key) lets scripts and agents authenticate with `Authorization: Bearer <key>` without an email code. Each key acts as the admin `api-<name>@<ADMIN_EMAIL_DOMAIN>`, can read every thread through `GET /threads`, and gets 403 on any write.
+- 5897f4a: API keys allowed to reply: an `API_KEYS` entry `name:reply=key` can also reply in a thread (`POST /threads/<id>/messages`). Creating or deleting a thread is still refused (403), and `name=key` keys stay read-only.
+- 5897f4a: API keys of the form `name:reply=key` can also resolve or reopen a thread (`PATCH /threads/<id>` with `{"resolved": true | false}`). Creating or deleting a thread is still refused (403), and `name=key` keys stay read-only.
 
 ## 0.4.3
 
