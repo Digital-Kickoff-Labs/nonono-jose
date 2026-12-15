@@ -12,6 +12,12 @@ const NPMJS = ['--@digital-kickoff-labs:registry=https://registry.npmjs.org']
 
 type Manifest = { name: string; private?: boolean; license?: string; repository?: unknown }
 
+// npm only opens its 2FA prompt (OTP or browser) on a TTY; Bun's `$` pipes stdio, so npm fails with EOTP.
+async function npmWithTerminal(args: string[], cwd?: string) {
+  const exitCode = await Bun.spawn(['npm', ...args, ...NPMJS], { cwd, stdio: ['inherit', 'inherit', 'inherit'] }).exited
+  if (exitCode !== 0) throw new Error(`npm ${args.join(' ')} exited with code ${exitCode}`)
+}
+
 const npmVersion = (await $`npm --version`.text()).trim()
 if (!Bun.semver.satisfies(npmVersion, '>=11.15.0')) throw new Error(`npm 11.15+ is required for \`npm trust\` (found ${npmVersion}): npm install -g npm@11`)
 
@@ -27,7 +33,7 @@ async function publishPlaceholder({ name, license, repository }: Manifest) {
     const placeholder = { name, version: '0.0.0', description: `Placeholder: real releases are published from https://github.com/${REPO}.`, license, repository }
     await Bun.write(join(dir, 'package.json'), `${JSON.stringify(placeholder, null, 2)}\n`)
     await Bun.write(join(dir, 'README.md'), `# ${name}\n\nPlaceholder. See https://github.com/${REPO}.\n`)
-    await $`npm publish --access public ${NPMJS}`.cwd(dir)
+    await npmWithTerminal(['publish', '--access', 'public'], dir)
   } finally {
     await rm(dir, { recursive: true, force: true })
   }
@@ -50,6 +56,6 @@ for (const manifest of manifests) {
     console.log(`${name}: trusted publisher already set`)
     continue
   }
-  await $`npm trust github ${name} --file ${WORKFLOW} --repo ${REPO} --allow-publish --yes ${NPMJS}`
+  await npmWithTerminal(['trust', 'github', name, '--file', WORKFLOW, '--repo', REPO, '--allow-publish', '--yes'])
   console.log(`${name}: trusted publisher set to ${REPO} / ${WORKFLOW}`)
 }
