@@ -7,14 +7,15 @@ import { join } from 'node:path'
 
 const REPO = 'Digital-Kickoff-Labs/nonono-jose'
 const WORKFLOW = 'release.yml'
-// A scope registry in ~/.npmrc (e.g. GitHub Packages) would override a plain --registry.
-const NPMJS = ['--@digital-kickoff-labs:registry=https://registry.npmjs.org']
+// A scope registry in ~/.npmrc (e.g. GitHub Packages) would override a plain --registry, and `npm trust`
+// rejects a scoped registry flag, so it goes through npm's environment config instead.
+const NPMJS_ENV = { ...process.env, 'npm_config_@digital-kickoff-labs:registry': 'https://registry.npmjs.org' }
 
 type Manifest = { name: string; private?: boolean; license?: string; repository?: unknown }
 
 // npm only opens its 2FA prompt (OTP or browser) on a TTY; Bun's `$` pipes stdio, so npm fails with EOTP.
 async function npmWithTerminal(args: string[], cwd?: string) {
-  const exitCode = await Bun.spawn(['npm', ...args, ...NPMJS], { cwd, stdio: ['inherit', 'inherit', 'inherit'] }).exited
+  const exitCode = await Bun.spawn(['npm', ...args], { cwd, env: NPMJS_ENV, stdio: ['inherit', 'inherit', 'inherit'] }).exited
   if (exitCode !== 0) throw new Error(`npm ${args.join(' ')} exited with code ${exitCode}`)
 }
 
@@ -41,7 +42,7 @@ async function publishPlaceholder({ name, license, repository }: Manifest) {
 
 for (const manifest of manifests) {
   const { name } = manifest
-  const published = await $`npm view ${name} version ${NPMJS}`.quiet().nothrow()
+  const published = await $`npm view ${name} version`.env(NPMJS_ENV).quiet().nothrow()
   if (published.exitCode === 0) {
     console.log(`${name}: already on npm (${published.stdout.toString().trim()})`)
   } else if (published.stderr.toString().includes('E404')) {
@@ -51,7 +52,7 @@ for (const manifest of manifests) {
     throw new Error(`npm view ${name} failed:\n${published.stderr.toString()}`)
   }
 
-  const trusted = await $`npm trust list ${name} --json ${NPMJS}`.quiet().nothrow()
+  const trusted = await $`npm trust list ${name} --json`.env(NPMJS_ENV).quiet().nothrow()
   if (trusted.exitCode === 0 && trusted.stdout.toString().includes(WORKFLOW)) {
     console.log(`${name}: trusted publisher already set`)
     continue
