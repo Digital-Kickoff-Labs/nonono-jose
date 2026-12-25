@@ -33,7 +33,7 @@ jobs:
       - run: bun run typecheck
       - run: bun run test
       # Pending changesets: opens or updates the "Version Packages" PR. None: publishes what is not on the registry yet.
-      - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v1
+      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v1
         with:
           version: bun run version-packages
           publish: bun run release
